@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>MusicWave — Modern Music Platform</title>
+<style>
+/* ===== Загальний стиль ===== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== Заголовок ===== */
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin: 40px 0 20px 0;
+    background: linear-gradient(90deg, #21CBF3, #9C27B0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeInDown 1s ease;
+}
+
+/* ===== Вкладки ===== */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.tabs button {
+    background: rgba(33, 203, 243, 0.7);
+    border: none;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(33,203,243,0.5);
+}
+
+.tabs button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #9C27B0, #21CBF3);
+    box-shadow: 0 6px 20px rgba(156,39,176,0.7);
+}
+
+.tabs button.active {
+    background: linear-gradient(45deg, #9C27B0, #21CBF3);
+    box-shadow: 0 6px 20px rgba(156,39,176,0.7);
+}
+
+/* ===== Контент вкладок ===== */
+.tab-content {
+    display: none;
+    width: 90%;
+    margin: auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    transition: 0.3s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ===== Картки ===== */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.card {
+    width: 240px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.3s;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(33,203,243,0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 10px;
+    margin: 0;
+    font-size: 1.2rem;
+    color: #21CBF3;
+    text-shadow: 0 0 8px rgba(33,203,243,0.7);
+}
+
+.card p {
+    padding: 0 10px 10px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.card audio {
+    width: 90%;
+    margin-bottom: 15px;
+    outline: none;
+    border-radius: 8px;
+}
+
+/* ===== Футер ===== */
+footer {
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+    background: linear-gradient(90deg, #2196F3, #9C27B0);
+    font-weight:bold;
+    letter-spacing: 1px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+}
+
+/* ===== Анімації ===== */
+@keyframes fadeInDown {
+    from {opacity: 0; transform: translateY(-50px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<h1>🎵 MusicWave</h1>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="openTab('home', this)">Головна</button>
+<button class="tab-btn" onclick="openTab('artists', this)">Артисти</button>
+<button class="tab-btn" onclick="openTab('playlists', this)">Плейлисти</button>
+<button class="tab-btn" onclick="openTab('contact', this)">Контакти</button>
+</div>
+
+<!-- ГОЛОВНА -->
+<div id="home" class="tab-content active">
+<h2>🔥 Новинки тижня</h2>
+<div class="cards">
+<div class="card">
+<img src="https://kharkiv.internet-bilet.ua/images/events_header/original/eh_1652688062_628204be943e8.jpg" alt="Океан Ельзи">
+<h3>Океан Ельзи — Обійми</h3>
+<p>Культовий український рок-гурт.</p>
+<audio controls>
+  <source src="sounds/Okean_Elzy_Obiymy.mp3" type="audio/mpeg">
+Ваш браузер не підтримує аудіо.
+</audio>
+</div>
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/uk/7/77/The_Weeknd_%E2%80%93_After_Hours.png" alt="The Weeknd">
+<h3>The Weeknd — Blinding Lights</h3>
+<p>Канадський поп- та R&B виконавець.</p>
+<audio controls>
+  <source src="sounds/1698137106_the-weeknd-blinding-lights.mp3" type="audio/mpeg">
+Ваш браузер не підтримує аудіо.
+</audio>
+</div>
+<div class="card">
+<img src="https://publish.purewow.net/wp-content/uploads/sites/2/2024/10/taylor-swift-hub.jpg?resize=720%2C780" alt="Taylor Swift">
+<h3>Taylor Swift — Anti-Hero</h3>
+<p>Поп-ікона з хітами світового рівня.</p>
+<audio controls>
+  <source src="sounds/taylor-swift-anti-hero-(meloua.com).mp3" type="audio/mpeg">
+Ваш браузер не підтримує аудіо.
+</audio>
+</div>
+</div>
+</div>
+
+<!-- АРТИСТИ -->
+<div id="artists" class="tab-content">
+<h2>🎤 Популярні артисти</h2>
+<div class="cards">
+<div class="card">
+<img src="https://d2q8nf5aywi2aj.cloudfront.net/uploads/resize/artist/image/420x594_Monatik.webp" alt="MONATIK">
+<h3>MONATIK — Кружляє</h3>
+<p>Енергійна українська музика та шоу.</p>
+<audio controls>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" type="audio/mpeg">
+</audio>
+</div>
+<div class="card">
+<img src="https://saparena.de/uploads/images/News/2021/The_Weeknd_Mobile.jpg" alt="The Weeknd">
+<h3>The Weeknd — Save Your Tears</h3>
+<p>Світові хіти та нагороди.</p>
+<audio controls>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" type="audio/mpeg">
+</audio>
+</div>
+<div class="card">
+<img src="https://www.24orecultura.com/wp-content/uploads/2024/10/9788866488392.MAIN_.jpg" alt="Taylor Swift">
+<h3>Taylor Swift — Love Story</h3>
+<p>Одна з найуспішніших артисток сучасності.</p>
+<audio controls>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+</div>
+
+<!-- ПЛЕЙЛИСТИ -->
+<div id="playlists" class="tab-content">
+<h2>🎧 Популярні плейлисти</h2>
+<div class="cards">
+<div class="card">
+<img src="https://images.pexels.com/photos/1648536/pexels-photo-1648536.jpeg" alt="Chill Vibes">
+<h3>Chill Vibes</h3>
+<p>Релакс музика для вечірнього відпочинку.</p>
+<audio controls>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" type="audio/mpeg">
+</audio>
+</div>
+<div class="card">
+<img src="https://images.pexels.com/photos/1648537/pexels-photo-1648537.jpeg" alt="Energy Boost">
+<h3>Energy Boost</h3>
+<p>Драйвові треки для активного дня.</p>
+<audio controls>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+</div>
+
+<!-- КОНТАКТИ -->
+<div id="contact" class="tab-content">
+<h2>📞 Контакти</h2>
+<p>Потрібна допомога чи співпраця?</p>
+<p>Email: support@musicwave.ua</p>
+<p>Instagram | Facebook | YouTube</p>
+</div>
+
+<footer>
+© 2026 MusicWave — Ваша музика без меж 🎶
+</footer>
+
+<script>
+function openTab(tabId, element) {
+    let contents = document.querySelectorAll('.tab-content');
+    let buttons = document.querySelectorAll('.tab-btn');
+    contents.forEach(c => c.classList.remove('active'));
+    buttons.forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
